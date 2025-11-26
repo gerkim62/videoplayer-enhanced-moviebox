@@ -1,6 +1,6 @@
 # MovieBox Enhanced
 
-A Chrome extension that adds enhanced keyboard controls for video players using Artplayer, like MovieBox.
+A Chrome extension that enhances MovieBox with advanced keyboard controls. Also works on other sites using Artplayer.
 
 ## Features
 
