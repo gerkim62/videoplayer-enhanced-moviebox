@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MovieBox Enhanced</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+      overflow-y: auto;
+      max-height: 600px;
+    }
+    
+    .container {
+      padding: 20px;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      animation: fadeInDown 0.4s ease;
+    }
+    
+    .logo {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+      transition: transform 0.3s ease;
+    }
+    
+    .logo:hover {
+      transform: scale(1.05);
+    }
+    
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .subtitle {
+      font-size: 13px;
+      opacity: 0.7;
+      font-weight: 400;
+      color: #a0a0b0;
+    }
+    
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #a0a0b0;
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+    
+    .shortcuts {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 20px;
+      animation: fadeInUp 0.4s ease;
+    }
+    
+    .shortcut-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+    
+    .shortcut-item:hover {
+      background: rgba(102, 126, 234, 0.15);
+      transform: translateX(2px);
+    }
+    
+    .shortcut-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      flex: 1;
+    }
+    
+    .icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      border: 1px solid rgba(102, 126, 234, 0.3);
+    }
+    
+    kbd {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      min-width: 32px;
+      text-align: center;
+    }
+    
+    .settings {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+      animation: fadeInUp 0.4s ease 0.1s both;
+      margin-bottom: 16px;
+    }
+    
+    .setting-group {
+      margin-bottom: 16px;
+    }
+    
+    .setting-group:last-child {
+      margin-bottom: 0;
+    }
+    
+    .setting-group h3 {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #a0a0b0;
+    }
+    
+    .settings label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+    
+    .settings label:hover {
+      background: rgba(102, 126, 234, 0.1);
+    }
+    
+    .settings label:last-child {
+      margin-bottom: 0;
+    }
+    
+    .toggle-switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.1);
+      transition: 0.3s;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: transparent;
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+    
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      opacity: 0.6;
+      animation: fadeIn 0.4s ease 0.2s both;
+      color: #a0a0b0;
+      padding: 12px 0;
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: rgba(102, 126, 234, 0.5);
+      border-radius: 3px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(102, 126, 234, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🎬</div>
+      <h1>MovieBox Enhanced</h1>
+      <div class="subtitle">Keyboard Shortcuts & Settings</div>
+    </div>
+    
+    <div class="section-title">⌨️ Shortcuts</div>
+    <div class="shortcuts">
+      <div class="shortcut-item">
+        <div class="shortcut-label">
+          <div class="icon">▶️</div>
+          <span>Play / Pause</span>
+        </div>
+        <kbd>Space</kbd>
+      </div>
+      
+      <div class="shortcut-item">
+        <div class="shortcut-label">
+          <div class="icon">🔊</div>
+          <span>Mute / Unmute</span>
+        </div>
+        <kbd>M</kbd>
+      </div>
+      
+      <div class="shortcut-item">
+        <div class="shortcut-label">
+          <div class="icon">⛶</div>
+          <span>Fullscreen</span>
+        </div>
+        <kbd>F</kbd>
+      </div>
+      
+      <div class="shortcut-item">
+        <div class="shortcut-label">
+          <div class="icon">⏭️</div>
+          <span>Next Episode</span>
+        </div>
+        <kbd>N</kbd>
+      </div>
+      
+      <div class="shortcut-item">
+        <div class="shortcut-label">
+          <div class="icon">⏮️</div>
+          <span>Previous Episode</span>
+        </div>
+        <kbd>P</kbd>
+      </div>
+      
+      <div class="shortcut-item">
+        <div class="shortcut-label">
+          <div class="icon">🔄</div>
+          <span>Restart Video</span>
+        </div>
+        <kbd>R</kbd>
+      </div>
+      
+      <div class="shortcut-item">
+        <div class="shortcut-label">
+          <div class="icon">🔢</div>
+          <span>Go to Episode e.g 1 or 13</span>
+        </div>
+        <kbd>0-9</kbd>
+      </div>
+    </div>
+    
+    <div class="section-title">⚙️ Settings</div>
+    <div class="settings">
+      <div class="setting-group">
+        <h3>Shortcut Controls</h3>
+        <label>
+          <div class="toggle-switch">
+            <input type="checkbox" id="enableMute">
+            <span class="slider"></span>
+          </div>
+          <span style="flex: 1;">Mute/Unmute (M)</span>
+        </label>
+        <label>
+          <div class="toggle-switch">
+            <input type="checkbox" id="enableFullscreen">
+            <span class="slider"></span>
+          </div>
+          <span style="flex: 1;">Fullscreen (F)</span>
+        </label>
+        <label>
+          <div class="toggle-switch">
+            <input type="checkbox" id="enableNext">
+            <span class="slider"></span>
+          </div>
+          <span style="flex: 1;">Next Episode (N)</span>
+        </label>
+        <label>
+          <div class="toggle-switch">
+            <input type="checkbox" id="enablePrev">
+            <span class="slider"></span>
+          </div>
+          <span style="flex: 1;">Previous Episode (P)</span>
+        </label>
+        <label>
+          <div class="toggle-switch">
+            <input type="checkbox" id="enableRestart">
+            <span class="slider"></span>
+          </div>
+          <span style="flex: 1;">Restart Video (R)</span>
+        </label>
+        <label>
+          <div class="toggle-switch">
+            <input type="checkbox" id="enableGoToEpisode">
+            <span class="slider"></span>
+          </div>
+          <span style="flex: 1;">Go to Episode (0-9)</span>
+        </label>
+      </div>
+      <div class="setting-group">
+        <h3>Behavior</h3>
+        <label>
+          <div class="toggle-switch">
+            <input type="checkbox" id="unmuteOnPrevNext">
+            <span class="slider"></span>
+          </div>
+          <span style="flex: 1;">Unmute on prev/next</span>
+        </label>
+      </div>
+    </div>
+    
+    <div class="footer">
+      Shortcuts work when video player is focused
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

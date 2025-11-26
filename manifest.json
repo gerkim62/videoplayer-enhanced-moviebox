@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "MovieBox Enhanced",
+  "version": "1.0",
+  "description": "Enhanced keyboard controls for MovieBox video player",
+  "permissions": ["activeTab", "storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MovieBox Enhanced"
+  }
+}
